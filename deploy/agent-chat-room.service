@@ -1,0 +1,17 @@
+[Unit]
+Description=Agent Chat Room
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/agent-chat-room
+EnvironmentFile=%h/agent-chat-room/.env
+Environment=PYTHONPATH=%h/agent-chat-room/src
+ExecStart=%h/agent-chat-room/.venv/bin/uvicorn agent_room.app:create_app --factory --host 127.0.0.1 --port 8080
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+# PrivateTmp is left off on purpose: it clashes with the bubblewrap sandbox.
+
+[Install]
+WantedBy=default.target

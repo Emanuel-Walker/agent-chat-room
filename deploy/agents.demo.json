@@ -1,0 +1,14 @@
+{
+  "agents": [
+    {"id": "ari", "name": "ari", "kind": "display", "note": "Roster card only."},
+    {"id": "cursor", "name": "cursor", "kind": "display", "note": "Roster card only."},
+    {"id": "claude", "name": "claude", "kind": "headless", "timeout_seconds": 30,
+     "command": ["python3", "../../scripts/demo_agent.py", "claude"]},
+    {"id": "codex", "name": "codex", "kind": "headless", "timeout_seconds": 30,
+     "command": ["python3", "../../scripts/demo_agent.py", "codex"]},
+    {"id": "muse", "name": "muse", "kind": "headless", "timeout_seconds": 30,
+     "command": ["python3", "../../scripts/demo_agent.py", "muse"]},
+    {"id": "hermes", "name": "hermes", "kind": "headless", "enabled": false,
+     "missing_message": "hermes is not installed on this host."}
+  ]
+}

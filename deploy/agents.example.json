@@ -1,0 +1,36 @@
+{
+  "scratch_root": "./scratch",
+  "agents": [
+    {
+      "id": "planner",
+      "name": "planner",
+      "kind": "display",
+      "note": "Roster card only. The room never runs it."
+    },
+    {
+      "id": "claude",
+      "name": "claude",
+      "kind": "headless",
+      "timeout_seconds": 180,
+      "cwd": "./scratch/claude",
+      "command": ["claude", "-p", "--output-format", "text"]
+    },
+    {
+      "id": "codex",
+      "name": "codex",
+      "kind": "headless",
+      "timeout_seconds": 180,
+      "cwd": "./scratch/codex",
+      "login_command": "codex login",
+      "output_file": "last_message.txt",
+      "command": ["codex", "exec", "--skip-git-repo-check", "--ephemeral", "--sandbox", "workspace-write", "-o", "last_message.txt"]
+    },
+    {
+      "id": "helper",
+      "name": "helper",
+      "kind": "headless",
+      "enabled": false,
+      "missing_message": "This agent is not installed on this host."
+    }
+  ]
+}

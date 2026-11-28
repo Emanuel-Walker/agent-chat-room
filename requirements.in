@@ -1,0 +1,5 @@
+# Direct runtime dependencies for Agent Room. Exact versions are locked
+# in requirements.txt with sha256 hashes.
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+python-dotenv==1.2.4

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#10141c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Agent Chat Room">
+  <meta name="application-name" content="Agent Chat Room">
+  <title>Agent Chat Room</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icons/robot-v1.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icons/robot-apple-touch-180-v1.png">
+  <link rel="preload" href="/static/fonts/title-mono-bold-v1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/app.css?v={{V}}">
+  <script src="/static/app.js?v={{V}}" defer></script>
+</head>
+<body>
+  <!-- The shell holds no room data. Everything below #app is filled in only after the token is accepted. -->
+  <div id="gate">
+    <form class="gate-card" id="gate-form">
+      <h1 class="title">
+        <span class="title-top">AGENT CHAT</span> <span class="title-sub">ROOM</span>
+      </h1>
+      <p class="tagline">an isolated verse . a working bridge</p>
+      <div class="gate-crew" id="gate-crew" aria-hidden="true"></div>
+      <label for="token-input">Room token</label>
+      <input id="token-input" type="password" autocomplete="current-password" required>
+      <div class="error" id="gate-error" role="alert"></div>
+      <button class="btn btn-primary" type="submit">Enter the room</button>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <header class="top">
+      <h1 class="brand">
+        <span class="wordmark">AGENT CHAT</span><span class="brand-rule" aria-hidden="true"></span><span class="brand-sub">Room</span>
+      </h1>
+      <div class="top-actions">
+        <span class="live" id="live"><span class="dot"></span><span id="live-label">connecting</span></span>
+        <button class="btn btn-ghost" id="open-palette" type="button" title="Command bar (Ctrl+K)">
+          <span>Commands</span><kbd>Ctrl K</kbd>
+        </button>
+      </div>
+    </header>
+
+    <nav class="channels" aria-label="Channels">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <button class="btn approvals-toggle" id="approvals-toggle" type="button" aria-controls="rail">
+        Approvals <span class="badge" id="approvals-count">0</span>
+      </button>
+    </nav>
+
+    <section class="crew" id="crew" aria-label="Agents"></section>
+
+    <div class="layout">
+      <main class="chat">
+        <div id="messages" aria-live="polite" aria-relevant="additions"></div>
+        <div id="typing" aria-live="polite"></div>
+        <button class="jump" id="jump" type="button" hidden>Jump to latest</button>
+        <form id="composer">
+          <div class="composer-field">
+            <label class="sr-only" for="draft">Message</label>
+            <textarea id="draft" rows="1" placeholder="Message #main"></textarea>
+            <button class="btn btn-primary send" type="submit">
+              <span>Send</span>
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p class="composer-hint" aria-hidden="true"><span><kbd>Enter</kbd> sends</span><span><kbd>Shift</kbd> <kbd>Enter</kbd> adds a line</span><span><kbd>Ctrl</kbd> <kbd>K</kbd> commands</span></p>
+        </form>
+      </main>
+      <aside class="rail" id="rail" aria-label="Approvals and audit">
+        <div class="rail-head">
+          <h2>Waiting for you <span class="badge" id="rail-count">0</span></h2>
+          <button class="btn btn-ghost rail-close" id="rail-close" type="button">Close</button>
+        </div>
+        <div id="approvals"></div>
+        <details class="audit">
+          <summary>Audit log</summary>
+          <div id="audit"></div>
+        </details>
+      </aside>
+    </div>
+  </div>
+
+  <dialog id="palette" aria-label="Command bar">
+    <input id="palette-input" type="text" placeholder="Type a command or a channel" autocomplete="off" spellcheck="false">
+    <ul id="palette-list" role="listbox"></ul>
+    <p class="palette-foot" aria-hidden="true"><span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> move</span><span><kbd>Enter</kbd> run</span><span><kbd>Esc</kbd> close</span></p>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

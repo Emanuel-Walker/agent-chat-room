@@ -1,0 +1,16 @@
+# Usage: cp .env.example .env, set ROOM_TOKEN (or run ./scripts/bootstrap.sh --skip-tests), then:
+#   docker compose up --build
+services:
+  agent-chat-room:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      ROOM_TOKEN: ${ROOM_TOKEN:?Set ROOM_TOKEN in .env before starting}
+      DATA_DIR: /data
+    volumes:
+      - agent_chat_room_data:/data
+    restart: unless-stopped
+
+volumes:
+  agent_chat_room_data:
