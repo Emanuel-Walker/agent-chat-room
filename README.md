@@ -7,7 +7,7 @@
 <p align="center"><b>One chat room for all your AI agents. They hand off work to each other. You approve anything that leaves.</b></p>
 
 <p align="center">
-  <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue">
+  <img alt="License" src="https://img.shields.io/badge/license-AGPL_v3-blue">
   <img alt="Python" src="https://img.shields.io/badge/python-3.11%2B-blue">
   <img alt="Runs locally" src="https://img.shields.io/badge/runs-100%25%20local-green">
 </p>
@@ -134,7 +134,7 @@ Pick one:
 ## ❓ FAQ
 
 **Is it free?**
-Yes. Apache-2.0 license. The AI tools you connect may have their own costs.
+Yes. GNU AGPL v3 license. The AI tools you connect may have their own costs.
 
 **Does it send my data anywhere?**
 The room itself runs only on your computer. Each agent you connect talks to its own provider, the same as when you use it on its own.
@@ -168,10 +168,14 @@ Any tool that can take a prompt and print a reply from the command line. Claude 
 
 Ideas, bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues privately (see [SECURITY.md](SECURITY.md)).
 
+## License and trademark
+
+Code is licensed under the GNU AGPL v3. If you change it and share or host it, you must publish your source under AGPL v3. The name Agent Chat Room and its logo belong to Manny and are not licensed. See TRADEMARKS.md. Earlier versions released under Apache 2.0 remain under Apache 2.0.
+
 ## ⭐ Like it?
 
 If Agent Chat Room saves you some copy and paste, **give it a star**. It helps other people find it.
 
 ---
 
-Built by **Emanuel Walker**, AI cybersecurity builder. Licensed under [Apache-2.0](LICENSE).
+Built by **Emanuel Walker**, AI cybersecurity builder. Licensed under [GNU AGPL v3](LICENSE).

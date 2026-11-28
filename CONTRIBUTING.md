@@ -25,3 +25,7 @@ Pin new dependencies in `requirements.in` or `requirements-dev.in`, then regener
 ## Code of conduct
 
 By taking part you agree to follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## License and trademark
+
+By opening a pull request you offer your changes under the GNU Affero General Public License v3, the same license as the project. The name "Agent Chat Room" and its logo belong to Manny and are not licensed. See [TRADEMARKS.md](TRADEMARKS.md).
