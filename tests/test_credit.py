@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import builtins
+import logging
 import os
 from pathlib import Path
 
+from fastapi.testclient import TestClient
+
+import agent_room.credit as credit
 from agent_room.app import create_app
 from agent_room.credit import (
     CREDIT_LINE,
@@ -26,6 +30,8 @@ def test_notice_credits_learnfrommanny():
         "Copies, forks and derivatives must keep this notice and credit @learnfrommanny."
     ) in text
     assert "https://github.com/Emanuel-Walker" in text
+    assert 'The in-app credit "built by @learnfrommanny" is a reasonable author attribution.' in text
+    assert "Modified versions must preserve it." in text
 
 
 def test_license_keeps_agpl_and_adds_section_7_attribution():
@@ -38,6 +44,9 @@ def test_license_keeps_agpl_and_adds_section_7_attribution():
     assert "section 7(b)" in extra
     assert "@learnfrommanny" in extra
     assert "NOTICE" in extra
+    assert "reasonable author attribution" in extra
+    assert "built by @learnfrommanny" in extra
+    assert "Modified versions must preserve that credit." in extra
     assert 'The name "Agent Chat Room" and its logo belong to Manny.' in extra
     assert "They are not licensed under the GNU Affero General Public License v3." in extra
     # The AGPL body itself stays free of the new credit.
@@ -63,16 +72,19 @@ def test_provenance_tag_is_a_source_constant():
         assert banned not in source
 
 
-def test_provenance_stays_out_of_the_ui_and_readme():
+def test_page_carries_a_quiet_credit_and_provenance():
+    html = (ROOT / "src" / "agent_room" / "static" / "index.html").read_text(encoding="utf-8")
+    css = (ROOT / "src" / "agent_room" / "static" / "app.css").read_text(encoding="utf-8")
+    assert '<meta name="provenance" content="lfm-provenance:agent-chat-room">' in html
+    assert 'data-provenance="lfm-provenance:agent-chat-room"' in html
+    assert 'aria-label="built by @learnfrommanny"' in html
+    assert ">built by @learnfrommanny</footer>" in html
+    assert ".built-by" in css
+    assert "color-mix" in css
+    assert "pointer-events: none" in css
+    assert "env(safe-area-inset-bottom)" in css
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert "lfm-provenance" not in readme
-    static_dir = ROOT / "src" / "agent_room" / "static"
-    for path in static_dir.rglob("*"):
-        if not path.is_file():
-            continue
-        if path.suffix.lower() not in {".html", ".js", ".css", ".svg", ".json"}:
-            continue
-        assert "lfm-provenance" not in path.read_text(encoding="utf-8")
 
 
 def test_prints_once_and_writes_a_local_marker(tmp_path, capsys):
@@ -150,6 +162,23 @@ def test_cache_dir_linux_macos_and_windows(monkeypatch, tmp_path):
     assert credit_dir_for("nt", "win32") == tmp_path / "AppData" / "Local" / "agent-chat-room"
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "local"))
     assert credit_dir_for("nt", "win32") == tmp_path / "local" / "agent-chat-room"
+
+
+def test_startup_logs_provenance_once(settings, monkeypatch, caplog):
+    monkeypatch.setattr(credit, "_provenance_logged", False)
+    with caplog.at_level(logging.INFO, logger="uvicorn.error"):
+        with TestClient(create_app(settings)):
+            pass
+        with TestClient(create_app(settings)):
+            pass
+    assert caplog.messages.count(PROVENANCE) == 1
+
+
+def test_served_page_includes_the_credit(client):
+    page = client.get("/")
+    assert page.status_code == 200
+    assert 'aria-label="built by @learnfrommanny"' in page.text
+    assert 'content="lfm-provenance:agent-chat-room"' in page.text
 
 
 def test_create_app_runs_the_credit(settings, monkeypatch):

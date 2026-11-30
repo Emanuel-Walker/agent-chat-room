@@ -26,7 +26,7 @@ from agent_room.agentspec import load_agent_specs
 from agent_room.authguard import AuthGuard
 from agent_room.bootcheck import notice_body, run_boot_check
 from agent_room.config import LOOPBACK_HOSTS, PROJECT_ROOT, Settings, load_settings
-from agent_room.credit import show_credit_once
+from agent_room.credit import log_provenance_once, show_credit_once
 from agent_room.db import Database
 from agent_room.events import EventHub, TooManyStreams
 from agent_room.jobs import JobRunner
@@ -186,6 +186,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
+        log_provenance_once()
         hub.set_loop(asyncio.get_running_loop())
         runner.start()
         statuses = run_boot_check(db, extra_path=settings.agent_path)

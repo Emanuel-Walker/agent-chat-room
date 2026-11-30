@@ -6,6 +6,7 @@ It does not use the network. Any failure is ignored so the room still starts.
 
 from __future__ import annotations
 
+import logging
 import os
 import sys
 from pathlib import Path
@@ -13,6 +14,7 @@ from pathlib import Path
 CREDIT_LINE = "Built by @learnfrommanny"
 MARKER_NAME = "learnfrommanny-credit"
 PROVENANCE = "lfm-provenance:agent-chat-room"
+_provenance_logged = False
 
 
 def default_credit_dir() -> Path:
@@ -76,3 +78,15 @@ def _discard_marker(marker: Path) -> None:
         marker.unlink()
     except OSError:
         return
+
+
+def log_provenance_once() -> None:
+    """Write the provenance tag once into the server startup log."""
+    global _provenance_logged
+    if _provenance_logged:
+        return
+    try:
+        logging.getLogger("uvicorn.error").info("%s", PROVENANCE)
+    except Exception:
+        return
+    _provenance_logged = True
