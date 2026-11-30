@@ -659,3 +659,11 @@ specific requirements.
 if any, to sign a "copyright disclaimer" for the program, if necessary.
 For more information on this, and how to apply and follow the GNU AGPL, see
 <https://www.gnu.org/licenses/>.
+
+Additional terms for Agent Chat Room
+
+These additional terms apply to Agent Chat Room under section 7(b) of the GNU Affero General Public License version 3. Section 7(b) permits terms that require preservation of specified reasonable legal notices or author attributions. These terms do not change the license. The work stays under the GNU Affero General Public License version 3 only. These terms do not remove any permission that license grants.
+
+Attribution. Created by Manny (@learnfrommanny). Copies, forks and derivatives must keep the NOTICE file at the root of this project and must credit @learnfrommanny. Keep that credit in the material or in the Appropriate Legal Notices displayed by works containing it. The in-app credit "built by @learnfrommanny" is a reasonable author attribution under section 7(b). Modified versions must preserve that credit. Author page: https://github.com/Emanuel-Walker
+
+Trademark. The name "Agent Chat Room" and its logo belong to Manny. They are not licensed under the GNU Affero General Public License v3. You may use, change, share, and host the code under AGPL v3. If you change the code and share it or host it as a service, you must publish your source under AGPL v3. You may not use the name "Agent Chat Room" or its logo for your own project, product, or service. Forks and modified versions must use a different name. They must not imply that Manny endorses them. Earlier versions of this project were released under the Apache License 2.0. Those earlier versions remain under Apache 2.0. See TRADEMARKS.md.

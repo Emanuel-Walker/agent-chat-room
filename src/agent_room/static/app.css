@@ -171,7 +171,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
 @keyframes bot-caret { 50% { opacity: 0; } }
 
 /* ---------- gate ---------- */
-#gate { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px; }
+#gate { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px 24px 44px; }
 .gate-card {
   width: min(560px, 100%);
   background: var(--surface);
@@ -478,7 +478,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
 .jump:hover { background: #0f3540; }
 #composer {
   padding-top: var(--sp-2);
-  padding-bottom: max(var(--sp-3), env(safe-area-inset-bottom));
+  padding-bottom: calc(16px + max(var(--sp-3), env(safe-area-inset-bottom)));
 }
 /* One field holds the text and the Send button, so the bar reads as a single control. */
 .composer-field {
@@ -674,6 +674,21 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
 }
 @media (max-width: 360px) {
   .brand-rule, .brand-sub { display: none; }
+}
+
+/* Quiet author mark. The color is mostly the ground, so a dark or light theme both keep it faint. */
+.built-by {
+  position: fixed;
+  z-index: 4;
+  left: max(8px, env(safe-area-inset-left));
+  right: max(8px, env(safe-area-inset-right));
+  bottom: max(2px, env(safe-area-inset-bottom));
+  margin: 0;
+  text-align: center;
+  font: 11px/1.2 var(--mono);
+  color: #5c6573;
+  color: color-mix(in srgb, var(--text) 34%, var(--ground));
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

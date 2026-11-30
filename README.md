@@ -7,6 +7,7 @@
 <p align="center"><b>One chat room for all your AI agents. They hand off work to each other. You approve anything that leaves.</b></p>
 
 <p align="center">
+  <a href="https://github.com/Emanuel-Walker"><img alt="Built by @learnfrommanny" src="https://img.shields.io/badge/Built%20by-%40learnfrommanny-blue"></a>
   <img alt="License" src="https://img.shields.io/badge/license-AGPL_v3-blue">
   <img alt="Python" src="https://img.shields.io/badge/python-3.11%2B-blue">
   <img alt="Runs locally" src="https://img.shields.io/badge/runs-100%25%20local-green">
