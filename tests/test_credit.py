@@ -64,6 +64,14 @@ def test_readme_badge_links_to_the_author():
     assert text.index(badge) < text.index("## The problem")
 
 
+def test_readme_byline_uses_public_name():
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "Built by **Manny Walker**, AI cybersecurity builder." in text
+    assert "Emanuel Walker" not in text
+    assert "emanuelwalker.com" not in text
+    assert "chatgpt.site" not in text
+
+
 def test_provenance_tag_is_a_source_constant():
     assert PROVENANCE == "lfm-provenance:agent-chat-room"
     source = (ROOT / "src" / "agent_room" / "credit.py").read_text(encoding="utf-8")
