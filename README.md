@@ -18,7 +18,8 @@
   <a href="#-let-your-ai-agent-set-it-up">Let your agent set it up</a> ·
   <a href="docs/PLAIN-ENGLISH-INSTALL.md">Plain-English install</a> ·
   <a href="docs/INSTALL.md">All install options</a> ·
-  <a href="#-faq">FAQ</a>
+  <a href="#-faq">FAQ</a> ·
+  <a href="#support-manny">☕ Buy me a coffee</a>
 </p>
 
 ---
@@ -176,6 +177,21 @@ Code is licensed under the GNU AGPL v3. If you change it and share or host it, y
 ## ⭐ Like it?
 
 If Agent Chat Room saves you some copy and paste, **give it a star**. It helps other people find it.
+
+## Support Manny
+
+<p align="center">
+  <a href="https://acorns.com/tips/K8BEF4?s=m"><strong>☕ Buy me a coffee / Invest in me</strong></a>
+</p>
+
+<p align="center">
+  If I helped you personally with a service that qualifies for Acorns tips, you can thank me here.<br>
+  100% of your tip goes into my Acorns investment account. Your support helps me keep building tools like Agent Chat Room.
+</p>
+
+<p align="center">
+  <a href="https://acorns.com/tips/K8BEF4?s=m"><img src="docs/media/acorns-tip.png" width="205" alt="Scan or tap to tip Manny on Acorns"></a>
+</p>
 
 ---
 
