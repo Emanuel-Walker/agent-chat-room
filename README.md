@@ -196,3 +196,5 @@ If Agent Chat Room saves you some copy and paste, **give it a star**. It helps o
 ---
 
 Built by **Manny Walker**, AI cybersecurity builder. Licensed under [GNU AGPL v3](LICENSE).
+
+Sponsored by [Exa](https://exa.ai).

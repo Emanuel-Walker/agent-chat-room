@@ -1,6 +1,6 @@
 # Hash-pinned runtime dependencies for Agent Room.
 # Generated with: uv pip compile requirements.in --generate-hashes
-# Install on Maniverse with:
+# Install with:
 #   .venv/bin/pip install --require-hashes --only-binary=:all: -r requirements.txt
 # Re-vet and recompile before changing versions. Do not install unpinned packages.
 #
